@@ -5,6 +5,11 @@ on:
     branches:
       - main
 
+# Dashboard saves can arrive close together — deploy them one at a time.
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: false
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest

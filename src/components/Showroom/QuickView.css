@@ -1,0 +1,411 @@
+/* =========================================================
+   QUICK VIEW
+   ========================================================= */
+
+.qv {
+  --accent: #ff1414;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: clamp(0px, 3vw, 2.5rem);
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: qv-fade 0.35s ease both;
+}
+
+@keyframes qv-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.qv-panel {
+  position: relative;
+  width: min(1280px, 100%);
+  max-height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  overflow: hidden auto;
+  border-radius: 28px;
+  background:
+    radial-gradient(70% 80% at 30% 60%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+    #0b0b0b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 60px 120px -40px rgba(0, 0, 0, 0.9);
+  animation: qv-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes qv-rise {
+  from {
+    transform: translateY(40px) scale(0.97);
+    opacity: 0;
+  }
+}
+
+.qv-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 5;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.4);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.qv-close svg {
+  width: 20px;
+  height: 20px;
+}
+
+.qv-close:hover {
+  background: #ff1414;
+  transform: rotate(90deg);
+}
+
+/* ---------- stage ---------- */
+
+.qv-stage {
+  position: relative;
+  min-height: 560px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 3rem 2rem 5rem;
+}
+
+.qv-ghost {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: "Michroma", sans-serif;
+  font-size: clamp(4rem, 11vw, 10rem);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.qv-glow {
+  position: absolute;
+  width: 80%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 40%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 12%, transparent) 40%,
+    transparent 68%
+  );
+}
+
+.qv-floor {
+  position: absolute;
+  bottom: 16%;
+  width: 66%;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.95), transparent);
+}
+
+.qv-bike {
+  position: relative;
+  width: min(92%, 720px);
+  animation: qv-bike-in 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes qv-bike-in {
+  from {
+    opacity: 0;
+    transform: translateX(80px) rotate(2deg);
+  }
+}
+
+.qv-info > * {
+  animation: qv-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.qv-info > :nth-child(2) { animation-delay: 0.05s; }
+.qv-info > :nth-child(3) { animation-delay: 0.1s; }
+.qv-info > :nth-child(4) { animation-delay: 0.15s; }
+.qv-info > :nth-child(5) { animation-delay: 0.2s; }
+.qv-info > :nth-child(6) { animation-delay: 0.25s; }
+
+@keyframes qv-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+.qv-bike img {
+  display: block;
+  width: 100%;
+  max-height: 62vh;
+  object-fit: contain;
+}
+
+.qv-bike.is-photo img {
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+.qv-nav {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: "Michroma", sans-serif;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.qv-nav button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.qv-nav button:hover {
+  background: #ff1414;
+}
+
+/* ---------- info ---------- */
+
+.qv-info {
+  padding: clamp(2rem, 4vw, 4rem) clamp(1.5rem, 3.5vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.qv-brand {
+  font-family: "Michroma", sans-serif;
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  color: #fff;
+}
+
+.qv-model {
+  margin: 0.2rem 0 1.6rem;
+  font-family: "Inter", sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.6rem, 4.5vw, 4.2rem);
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  color: #ff1414;
+}
+
+.qv-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  margin: 0 0 1.6rem;
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.qv-specs > div {
+  padding: 14px 16px;
+  background: #0d0d0d;
+}
+
+.qv-specs dt {
+  font-family: "Inter", sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  margin-bottom: 6px;
+}
+
+.qv-specs dd {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  color: #fff;
+}
+
+.qv-specs dd i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+
+.qv-status--available::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22e06b;
+  box-shadow: 0 0 12px #22e06b;
+}
+
+.qv-status--reserved {
+  color: var(--yellow, #cfa005) !important;
+}
+
+.qv-status--sold {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.qv-desc {
+  font-family: "Inter", sans-serif;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.62);
+  margin-bottom: 1.8rem;
+}
+
+.qv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.qv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 54px;
+  padding: 0 1.6rem;
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.qv-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.qv-btn--primary {
+  flex: 1 1 100%;
+  color: #fff;
+  background: #ff1414;
+  border-top-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  box-shadow: 0 14px 34px -12px rgba(255, 20, 20, 0.9);
+}
+
+.qv-btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(255, 40, 40, 0.8);
+}
+
+.qv-btn--ghost {
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 6px;
+}
+
+.qv-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.qv-btn--text {
+  color: rgba(255, 255, 255, 0.7);
+  padding: 0 0.4rem;
+}
+
+.qv-btn--text:hover {
+  color: #ff1414;
+}
+
+.qv-perks {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 1.4rem 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  gap: 10px;
+}
+
+.qv-perks li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Inter", sans-serif;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.qv-perks li::before {
+  content: "";
+  width: 16px;
+  height: 2px;
+  background: #ff1414;
+}
+
+@media (max-width: 900px) {
+  .qv {
+    padding: 0;
+    align-items: end;
+  }
+
+  .qv-panel {
+    grid-template-columns: 1fr;
+    border-radius: 24px 24px 0 0;
+    max-height: 94svh;
+  }
+
+  .qv-stage {
+    min-height: 340px;
+    padding: 3.5rem 1rem 4.5rem;
+  }
+
+  .qv-info {
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+}
+
+@media (max-width: 900px) {
+  .qv {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(0, 0, 0, 0.88);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qv,
+  .qv-panel,
+  .qv-bike,
+  .qv-info > * {
+    animation: none;
+  }
+}

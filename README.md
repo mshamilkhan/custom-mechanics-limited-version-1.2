@@ -120,6 +120,46 @@ The main routes include:
 
 There is also a 404 page for unknown routes and redirects for some of the older route names.
 
+## Marketplace & dashboard
+
+The marketplace page (`/marketplace`) is built from the components in `src/components/Showroom/`:
+
+- **ShowroomHero** — featured-bike carousel at the top
+- **Lineup** — the full inventory grid with brand/type filters and search
+- **QuickView** — the pop-up opened from any bike (shareable via `/marketplace?bike=<id>`)
+
+The bike list lives in **`public/inventory/inventory.json`**, and bike images in `public/inventory/`.
+
+### The dashboard (`/dashboard`)
+
+Bikes are managed from `/dashboard` (not indexed by search engines). Add bikes (upload an image or paste a
+link), edit names, colours, badges and prices, reorder by dragging, feature bikes in the hero, hide them or
+mark them as sold.
+
+It is 100% browser JavaScript — there is no server code. When you press **Save & publish**, the dashboard
+uses the GitHub API to commit `inventory.json` and any new images to the `main` branch in a single commit.
+The existing GitHub Action then builds and uploads the site to Hostinger, so the change is live about
+1–2 minutes later. The dashboard shows the deploy progress.
+
+Uploaded images are resized in the browser (max 1400px, WebP) before they are committed, and saved in
+`public/inventory/uploads/`. Transparent PNG/WebP images float on the showroom stage; normal photos are
+shown as full photos. Pasting a `res.cloudinary.com` image link offers automatic background removal.
+
+### Signing in
+
+The dashboard signs in with a **GitHub fine-grained personal access token**:
+
+1. GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token
+2. Repository access: **Only select repositories** → this repository
+3. Permissions: **Contents → Read and write**, **Actions → Read-only**
+4. Pick an expiry, generate, and paste the token on the dashboard login screen
+
+The token stays in that browser only (it is never stored in the code). Anyone with the token can change the
+repository, so keep it private and revoke it on GitHub if a device is lost.
+
+If the repository is renamed or moved, set `VITE_GITHUB_REPO=owner/name` (and optionally
+`VITE_GITHUB_BRANCH`) when building.
+
 ## Assets
 
 Images and videos used by the website are kept with the source project.

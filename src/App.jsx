@@ -53,6 +53,10 @@ const BookNow = lazy(() =>
   import("./Pages/BookNow/BookNow.jsx")
 );
 
+const Dashboard = lazy(() =>
+  import("./Pages/Dashboard/Dashboard.jsx")
+);
+
 const NotFound = lazy(() =>
   import("./Pages/NotFound/NotFound.jsx")
 );
@@ -192,6 +196,11 @@ function App() {
           <Route
             path="/booknow"
             element={<BookNow />}
+          />
+
+          <Route
+            path="/dashboard"
+            element={<Dashboard />}
           />
 
           {/* OLD URL REDIRECTS */}

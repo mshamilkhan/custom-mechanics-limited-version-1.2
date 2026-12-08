@@ -1,0 +1,477 @@
+/* =========================================================
+   BIKE CARD — Custom Mechanics showroom
+   ========================================================= */
+
+.cm-card {
+  --accent: #ff1414;
+  --mx: 50%;
+  --my: 40%;
+  --rx: 0deg;
+  --ry: 0deg;
+  --px: 0px;
+  --py: 0px;
+  position: relative;
+  perspective: 1100px;
+  min-width: 0;
+}
+
+.cm-card__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 460px;
+  border-radius: 22px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 70% at 50% 110%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%),
+    linear-gradient(180deg, #111 0%, #0a0a0a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.4s ease,
+    box-shadow 0.5s ease;
+}
+
+/* Cursor-following spotlight + lit edge */
+.cm-card__inner::before,
+.cm-card__inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.cm-card__inner::before {
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--accent) 22%, transparent),
+    transparent 55%
+  );
+  z-index: 0;
+}
+
+.cm-card__inner::after {
+  padding: 1px;
+  background: radial-gradient(
+    300px circle at var(--mx) var(--my),
+    var(--accent),
+    transparent 60%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: 3;
+}
+
+.cm-card:hover .cm-card__inner {
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 30px 80px -30px color-mix(in srgb, var(--accent) 55%, transparent),
+    0 20px 40px -20px rgba(0, 0, 0, 0.9);
+}
+
+.cm-card:hover .cm-card__inner::before,
+.cm-card:hover .cm-card__inner::after {
+  opacity: 1;
+}
+
+.cm-card__hit {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  border-radius: inherit;
+}
+
+.cm-card__hit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+}
+
+/* ---------- top row ---------- */
+
+.cm-card__top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 22px 22px 0;
+  transform: translateZ(30px);
+  pointer-events: none;
+}
+
+.cm-card__index {
+  font-family: "Michroma", sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.cm-card__badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.cm-card__brand,
+.cm-card__tag,
+.cm-card__status {
+  font-family: "Inter", sans-serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border-radius: 999px;
+  line-height: 1;
+}
+
+.cm-card__brand {
+  color: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.cm-card__tag {
+  color: #fff;
+  background: #ff1414;
+  box-shadow: 0 0 18px rgba(255, 20, 20, 0.45);
+}
+
+.cm-card__status--reserved {
+  color: #111;
+  background: var(--yellow, #cfa005);
+}
+
+.cm-card__status--sold {
+  color: #fff;
+  background: #333;
+}
+
+/* ---------- stage ---------- */
+
+.cm-card__stage {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 260px;
+  transform-style: preserve-3d;
+}
+
+.cm-card__ghost {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -62%);
+  font-family: "Michroma", sans-serif;
+  font-size: clamp(3.2rem, 6.2vw, 5.4rem);
+  line-height: 1;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.07);
+  pointer-events: none;
+  user-select: none;
+  transition: -webkit-text-stroke-color 0.5s ease, letter-spacing 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.cm-card:hover .cm-card__ghost {
+  -webkit-text-stroke-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  letter-spacing: 0.06em;
+}
+
+.cm-card__glow {
+  position: absolute;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 34%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 10%, transparent) 40%,
+    transparent 68%
+  );
+  opacity: 0.45;
+  transform: translate3d(calc(var(--px) * -0.6), calc(var(--py) * -0.6), 0) scale(0.9);
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.cm-card:hover .cm-card__glow {
+  opacity: 0.95;
+  transform: translate3d(calc(var(--px) * -0.6), calc(var(--py) * -0.6), 0) scale(1.1);
+}
+
+.cm-card__floor {
+  position: absolute;
+  bottom: 12%;
+  width: 62%;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.4) 60%, transparent);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s ease;
+}
+
+.cm-card:hover .cm-card__floor {
+  transform: scaleX(0.86);
+  opacity: 0.75;
+}
+
+.cm-card__bike {
+  position: relative;
+  width: 84%;
+  max-width: 380px;
+  transform: translate3d(var(--px), var(--py), 60px);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.cm-card__bike img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 290px;
+  object-fit: contain;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.cm-card:hover .cm-card__bike img {
+  transform: translateY(-10px) scale(1.06) rotate(-1.5deg);
+}
+
+/* Photo-style images (not transparent) */
+.cm-card.is-photo .cm-card__stage {
+  margin: 14px 14px 0;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.cm-card.is-photo .cm-card__ghost,
+.cm-card.is-photo .cm-card__floor {
+  display: none;
+}
+
+.cm-card.is-photo .cm-card__bike {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  transform: none;
+}
+
+.cm-card.is-photo .cm-card__bike img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+}
+
+.cm-card.is-photo:hover .cm-card__bike img {
+  transform: scale(1.06);
+}
+
+/* ---------- bottom row ---------- */
+
+.cm-card__bottom {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 22px 22px;
+  transform: translateZ(40px);
+  pointer-events: none;
+}
+
+.cm-card__meta {
+  min-width: 0;
+}
+
+.cm-card__make {
+  font-family: "Michroma", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 6px;
+}
+
+.cm-card__model {
+  font-family: "Inter", sans-serif;
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.35s ease;
+}
+
+.cm-card:hover .cm-card__model {
+  color: #ff1414;
+}
+
+.cm-card__variant {
+  font-family: "Inter", sans-serif;
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cm-card__price {
+  margin-left: 8px;
+  color: #fff;
+  font-weight: 600;
+}
+
+.cm-card__cta {
+  pointer-events: auto;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  height: 52px;
+  border-radius: 999px;
+  background: #ff1414;
+  color: #fff;
+  text-decoration: none;
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  overflow: hidden;
+  box-shadow: 0 10px 30px -10px rgba(255, 20, 20, 0.8);
+  transition: box-shadow 0.4s ease, transform 0.3s ease;
+}
+
+.cm-card__cta-label {
+  max-width: 0;
+  opacity: 0;
+  white-space: nowrap;
+  padding-left: 0;
+  transition:
+    max-width 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.35s ease,
+    padding 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.cm-card__cta-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+}
+
+.cm-card__cta-icon svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.cm-card:hover .cm-card__cta-label,
+.cm-card__cta:focus-visible .cm-card__cta-label {
+  max-width: 120px;
+  opacity: 1;
+  padding-left: 22px;
+}
+
+.cm-card__cta:hover {
+  box-shadow: 0 14px 40px -8px rgba(255, 20, 20, 1);
+  transform: translateY(-2px);
+}
+
+.cm-card__cta:hover .cm-card__cta-icon svg {
+  transform: rotate(45deg);
+}
+
+.cm-card__cta.is-disabled {
+  padding: 0 20px;
+  background: #222;
+  color: rgba(255, 255, 255, 0.6);
+  box-shadow: none;
+}
+
+.cm-card.is-sold .cm-card__bike img {
+  filter: grayscale(1) brightness(0.6);
+}
+
+/* Touch devices: always show the label */
+@media (hover: none) {
+  .cm-card__cta-label {
+    max-width: 120px;
+    opacity: 1;
+    padding-left: 20px;
+  }
+  .cm-card__glow {
+    opacity: 0.8;
+  }
+}
+
+@media (max-width: 600px) {
+  .cm-card__inner {
+    min-height: 400px;
+  }
+  .cm-card__stage {
+    min-height: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-card__inner,
+  .cm-card__bike,
+  .cm-card__bike img,
+  .cm-card__glow {
+    transition: none;
+    transform: none !important;
+  }
+}
+
+/* Shown while Cloudinary is still removing a background */
+img.is-processing {
+  animation: cm-processing 1.6s ease-in-out infinite;
+}
+
+@keyframes cm-processing {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* Scroll reveal (set by the Lineup's IntersectionObserver) */
+.cm-card[data-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(60px);
+}
+
+.cm-card[data-reveal="in"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-card[data-reveal="pending"] {
+    opacity: 1;
+    transform: none;
+  }
+}
