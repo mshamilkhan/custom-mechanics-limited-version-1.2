@@ -1,6 +1,7 @@
 import "./Footer.css";
 
 import logo from "../../assets/images/logo.png";
+import { BLOG_URL } from "../../lib/links.js";
 
 export default function Footer() {
   return (
@@ -47,7 +48,9 @@ export default function Footer() {
             </li>
 
             <li>
-              <a className="footer-link">Blogs</a>
+              <a href={BLOG_URL} className="footer-link">
+                Blogs
+              </a>
             </li>
           </ul>
         </div>

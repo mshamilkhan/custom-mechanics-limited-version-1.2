@@ -41,7 +41,7 @@ jobs:
           port: 21
           protocol: ftp
           local-dir: ./dist/
-          server-dir: ./domains/custommechanicsltd.com/public_html/
+          server-dir: ./
           
       - name: Install lftp
         run: sudo apt-get update && sudo apt-get install -y lftp   
@@ -51,7 +51,6 @@ jobs:
           lftp -c "
           set ssl:verify-certificate no
           open -u '${{ secrets.FTP_USERNAME }}','${{ secrets.FTP_PASSWORD }}' ftp://77.37.34.104
-          cd domains/custommechanicsltd.com/public_html
           pwd
           ls -la
           bye

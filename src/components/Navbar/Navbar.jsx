@@ -3,6 +3,7 @@ import logo from "../../assets/images/logo.png";
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { BLOG_URL } from "../../lib/links.js";
 
 const mainLinks = [
   {
@@ -19,8 +20,8 @@ const mainLinks = [
   },
   {
     label: "Blogs",
-    path: "/blogs",
-    external: true, // Marks this as a physical server folder (WordPress)
+    path: BLOG_URL,
+    external: true, // WordPress blog — a separate site, not a React page
   },
 ];
 
