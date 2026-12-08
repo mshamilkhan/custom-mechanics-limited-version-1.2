@@ -69,7 +69,7 @@ export default function Marketplace() {
       <main className="mp">
         <ShowroomHero bikes={featured} total={items.length} onOpen={open} />
 
-        {/* <div className={`mp-ticker ${tickerVisible ? "" : "is-paused"}`} aria-hidden="true" ref={tickerRef}>
+        <div className={`mp-ticker ${tickerVisible ? "" : "is-paused"}`} aria-hidden="true" ref={tickerRef}>
           <div className="mp-ticker-band mp-ticker-band--red">
             <div className="mp-ticker-track">
               {[...TICKER, ...TICKER, ...TICKER, ...TICKER].map((t, i) => (
@@ -88,7 +88,7 @@ export default function Marketplace() {
               ))}
             </div>
           </div>
-        </div> */}
+        </div>
 
         <Lineup bikes={items} onOpen={open} />
 
