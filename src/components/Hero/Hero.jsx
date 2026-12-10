@@ -219,13 +219,15 @@ export default function Hero() {
               headingRefs.current[1] = element;
             }}
           >
-            <span>Mechanics</span>
+            <span>Mechanic & </span>
+            <span>Bike Shop</span>
           </h1>
         </div>
 
         <div className="hero-para">
           <p>
-            Bermuda’s premier hub for motorbike &amp; scooter repairs, new bike sales, rider gear, and accessories. Expert service for Vespa, Piaggio, Aprilia, Moto Guzzi, Honda &amp; Yamaha.
+            Bermuda’s best hub for motorbike &amp; scooter repairs, new bike sales, rider gear, and accessories. Expert service for Vespa, Piaggio, Aprilia, Moto Guzzi, Honda &amp; Yamaha.
+            In short All in 1 Bike shop. We are here to help you with your bike needs. Book an appointment or send us a direct message today!
           </p>
         </div>
 

@@ -38,7 +38,7 @@
 }
 
 .custom-text {
-  margin-bottom: -3rem;
+  margin-bottom: -1rem;
 }
 
 .custom-text span {
@@ -49,8 +49,9 @@
 
 .mechanics-text span {
   font-family: "Inter", sans-serif;
-  font-size: clamp(3.5rem, 7vw, 8rem);
+  font-size: clamp(3.5rem, 3.5vw, 8rem);
   color: #ff1515;
+  
 }
 
 .hero-buttons {
